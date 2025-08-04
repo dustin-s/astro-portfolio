@@ -1,15 +1,10 @@
 ---
 title: Graduated AIH
 slug: aih
-publishDate: 01 Jan 2025
-description: PAGE DESCRIPTION NEEDED
-image:
-    url: 'http://localhost:4321/assets/blog/art-institute-houston.webp'
-    alt: 'ALT TEXT NEEDED'
-tags: []
+publishDate: 30 May 2005
+description: In which I graduate the Art Institute of Houston.
+image: 'art-institute-houston.webp'
 ---
-
-![ALT TEXT NEEDED](/assets/blog/art-institute-houston.webp)
 
 College is a turbulent time, sometimes you find yourself working at a [high school](https://www.tidehavenisd.com/domain/24), installing their networking systems. Sometimes you're working at a graphic design studio photoshopping ex-partners out of large format. Sometimes you're working for [a furniture company](https://starfurniture.com/) in their advertising department building out their e-commerce catalog.  All this while attending [college](https://en.wikipedia.org/wiki/Art_Institute_of_Houston) and learning everything I can.
 ## What I Learned:

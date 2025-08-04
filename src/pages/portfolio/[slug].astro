@@ -27,6 +27,7 @@ const { Content } = await render(post)
   </header>
   <div class="container">
     <article class="content">
+      <img src={`/assets/blog/${post.data.image}`} role="presentation" class="portfolio-header-image" />
       <Content />
     </article>
     <hr />
