@@ -66,7 +66,8 @@ const { current = '' } = Astro.props;
   <a class={current === "" ? "selected" : ""} href='/'>home</a>
   <a class={current === "about" ? "selected" : ""} href='/about'>about</a>
   <a class={current === "portfolio" ? "selected" : ""} href='/portfolio'>Portfolio</a>
-  <a class={current === "reviews" ? "selected" : ""} href='/reviews'>Reviews</a>
+  <a class={current === "connect" ? "selected" : ""} href='/connect'>Connect</a>
+  <!-- <a class={current === "reviews" ? "selected" : ""} href='/reviews'>Reviews</a> -->
   <div class="theme-toggle-container">
     <ThemeToggleButton client:load />
   </div>

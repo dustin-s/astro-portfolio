@@ -6,6 +6,8 @@ const title = 'Portfolio';
 const description = 'Explore the lore.';
 const permalink = `${Astro.site.href}portfolio`;
 
+import readingTime from 'reading-time'
+
 let allPosts = await getCollection('posts')
 allPosts = allPosts.sort((a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf());
 ---
@@ -22,10 +24,11 @@ allPosts = allPosts.sort((a, b) => new Date(b.data.publishDate).valueOf() - new 
             <h2>
               <a href={href}>{post.data.title}</a>
             </h2>
-            <img src={post.data.image.url} alt={post.data.image.alt} />
-            <p>{post.data.description}</p>
+            <a href={href}><img src={`/assets/blog/thumbs/${post.data.image}`} alt={`View the portfolio entry titled '${post.data.title}'`} class="portfolio-list-image" /></a>
+            <p class="portfolio-list-desc">{post.data.description}</p>
             <div class="post-item-footer">
               <span class="post-item-date">— {post.data.publishDate}</span>
+              <span class="post-item-reading-time">({readingTime(post.body).text})</span>
             </div>
           </div>
         </div>
@@ -41,6 +44,21 @@ allPosts = allPosts.sort((a, b) => new Date(b.data.publishDate).valueOf() - new 
     font-weight: 700;
   }
 
+  .post-item-footer {
+    clear: both;
+    padding-top:30px;
+    text-align:center;
+    font-size:14px;
+  }
+
+  .portfolio-list-desc {
+    
+  }
+
+  h2 {
+    margin-bottom: 10px;
+  }
+
   .post-item-date {
     color: var(--text-secondary);
     text-align: left;
@@ -49,6 +67,13 @@ allPosts = allPosts.sort((a, b) => new Date(b.data.publishDate).valueOf() - new 
   }
 
   hr {
-    margin: 60px auto;
+    margin: 30px auto 60px auto;
+  }
+
+  .portfolio-list-image {
+    text-align:left;
+    margin-right: 0.5rem;
+    width: 200px;
+    float:left;
   }
 </style>
