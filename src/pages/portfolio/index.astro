@@ -76,4 +76,15 @@ allPosts = allPosts.sort((a, b) => new Date(b.data.publishDate).valueOf() - new 
     width: 200px;
     float:left;
   }
+
+  @media screen and (max-width: 1020px) {
+    .portfolio-list-image {
+      width:100%;
+      float:none;
+    }
+    .portfolio-list-desc {
+      font-size: 1rem;
+      text-align:center;
+    }
+  }
 </style>

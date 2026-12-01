@@ -4,52 +4,55 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const title = 'Connect';
 const description = 'Connect With Dustin.';
 const permalink = `${Astro.site.href}connect`;
+
+import '../styles/connect.scss';
 ---
 
 <BaseLayout title={title} description={description} permalink={permalink} current="connect">
   <div class="container">
-    <h1>{title}</h1>
+    <div class="links-container">
+        <h1>{title}</h1>
 
-    <h2 id="find-me">Find Me <a class="header-link" href="#find-me">🔗</a></h2>
-    <div class="button-stack" role="navigation">
-        <!-- Generic Website -->
-        <a class="button button-default" href="https://angrylaser.com"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/avatar.png" alt="Website Icon">Visit Website</a>
-        
-        <!-- Portfolio -->
-        <a class="button button-default" href="https://portfolio.angrylaser.com"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/avatar.png" alt="Website Icon">Visit Portfolio</a>
+        <h2 id="find-me">Find Me <a class="header-link" href="#find-me">🔗</a></h2>
+        <div class="button-stack" role="navigation">
 
-        <!-- Bluesky -->
-        <a class="button button-bluesky" href="https://bsky.app/profile/angrylaser.bsky.social"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="assets/links/images/icons/bluesky.svg" alt="Bluesky Logo">Bluesky</a>
+            <!-- Bluesky -->
+            <a class="button button-bluesky" href="https://bsky.app/profile/angrylaser.bsky.social"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="/assets/links-icons/bluesky.svg" alt="Bluesky Logo">Bluesky</a>
 
-        <!-- Facebook -->
-        <a class="button button-faceb" href="https://www.facebook.com/dustin.scherer"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="assets/links/images/icons/facebook.svg" alt="Facebook Logo">Facebook</a>
+            <!-- Facebook -->
+            <a class="button button-facebook" href="https://www.facebook.com/dustin.scherer"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="/assets/links-icons/facebook.svg" alt="Facebook Logo">Facebook</a>
 
-        <!-- GitHub -->
-        <a class="button button-github" href="https://github.com/dustin-s"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="assets/links/images/icons/github.svg" alt="GitHub Logo">GitHub</a>
+            <!-- GitHub -->
+            <a class="button button-github" href="https://github.com/dustin-s"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="/assets/links-icons/github.svg" alt="GitHub Logo">GitHub</a>
 
-        <!-- Instagram -->
-        <a class="button button-instagram" href="https://www.instagram.com/angrylaser/"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="assets/links/images/icons/instagram.svg" alt="Instagram Logo">Instagram</a>
+            <!-- Instagram -->
+            <a class="button button-instagram" href="https://www.instagram.com/angrylaser/"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="/assets/links-icons/instagram.svg" alt="Instagram Logo">Instagram</a>
 
-    </div>
+            <a class="button button-linkedin" href="http://www.linkedin.com/in/dustin-scherer"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="/assets/links-icons/linkedin.svg" alt="LinkedIn Icon">LinkedIn</a>
+            <!-- Email -->
+            <a class="button button-default" href="mailto:connect@angrylaser.com"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="/assets/links-icons/email.svg" alt="Email Icon">Email Me</a>
 
-    <h2 id="pay-me">Pay Me <a class="header-link" href="#pay-me">🔗</a></h2>
-    <div class="button-stack" role="navigation">
+        </div>
 
-        <!-- Cash App -->
-        <a class="button button-cash-app" href="https://cash.app/$AngryLaser"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="assets/links/images/icons/cash-app-dollar.svg" alt="Cash App Logo">Cash App</a>
+        <h2 id="pay-me">Pay Me <a class="header-link" href="#pay-me">🔗</a></h2>
+        <div class="button-stack" role="navigation">
 
-        <!-- PayPal -->
-        <a class="button button-paypal" href="https://www.paypal.me/angrylaser"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="assets/links/images/icons/paypal.svg" alt="PayPal Logo">PayPal</a>
+            <!-- Cash App -->
+            <a class="button button-cash-app" href="https://cash.app/$AngryLaser"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="/assets/links-icons/cash-app-dollar.svg" alt="Cash App Logo">Cash App</a>
 
-        <!-- Venmo -->
-        <a class="button button-venmo" href="https://venmo.com/code?user_id=2792549500583936740&created=1732919593"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="assets/links/images/icons/venmo.svg" alt="Venmo Logo">Venmo</a>
+            <!-- PayPal -->
+            <a class="button button-paypal" href="https://www.paypal.me/angrylaser"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="/assets/links-icons/paypal.svg" alt="PayPal Logo">PayPal</a>
 
-        <!-- Generic Website -->
-        <a class="button button-default" target="_blank" rel="noopener" role="button" onclick="revealZelle()"><img class="icon" aria-hidden="true" src="assets/links/images/icons/generic-website.svg" alt="Website Icon">Zelle</a>
-        <p><input type="text" id="zelleField" value="" class="zelle-field" style="display:none;" /></p>
+            <!-- Venmo -->
+            <a class="button button-venmo" href="https://venmo.com/code?user_id=2792549500583936740&created=1732919593"  target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="/assets/links-icons/venmo.svg" alt="Venmo Logo">Venmo</a>
+
+            <!-- Generic Website -->
+            <a class="button button-default" target="_blank" rel="noopener" role="button" onclick="revealZelle()"><img class="icon" aria-hidden="true" src="/assets/links-icons/generic-website.svg" alt="Website Icon">Zelle</a>
+            <p><input type="text" id="zelleField" value="" class="zelle-field" style="display:none;" /></p>
+        </div>
     </div>
   </div>
-</BaseLayout>
+</BaseLayout> 
 
 <script type="text/javascript">
     function revealZelle() {
@@ -60,5 +63,5 @@ const permalink = `${Astro.site.href}connect`;
 </script>
 
 <style>
-
+    
 </style>

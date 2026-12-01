@@ -57,6 +57,17 @@ const { current = '' } = Astro.props;
   @media screen and (max-width: 520px) {
     .theme-toggle-container {
       margin-right: 1em;
+      display:none;
+    }
+    nav {
+      flex-grow: unset;
+      margin: 0 auto;
+    }
+  }
+
+  @media screen and (max-width: 1020px) {
+    a {
+      margin-left: 0px;
     }
   }
 
