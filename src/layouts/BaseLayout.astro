@@ -21,7 +21,7 @@ const { title, description, permalink, current } = Astro.props;
     data-light-src="/assets/vector-background-light.mp4"
     data-dark-src="/assets/vector-background.mp4">
   </video>
-  <div class="layout">
+  <div class={`layout layout-${current}`}>
     <Header current={current} />
 
     <main>
@@ -51,5 +51,10 @@ const { title, description, permalink, current } = Astro.props;
     width: 100%;
     display: flex;
     flex-direction: column;
+  }
+
+  main {
+    width:100vw;
+    max-width:100vw;
   }
 </style>

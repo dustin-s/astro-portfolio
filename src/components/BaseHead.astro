@@ -3,14 +3,17 @@ import { ClientRouter } from 'astro:transitions'
 import '../styles/fonts.css'
 import '../styles/global.css'
 
-import '../styles/links.css';
-import '../styles/links-brands.css';
-
 export interface Props {
   title: string
   description: string
   permalink: string
 }
+
+declare global {
+  interface Window {
+    dataLayer: any[]; // or a more specific type like Record<string, unknown>[]
+  }
+}   
 
 const { title, description, permalink } = Astro.props
 const socialUrl = Astro.site.href + 'assets/social.png'
@@ -20,7 +23,7 @@ const socialUrl = Astro.site.href + 'assets/social.png'
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0526816Q0K"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(...args){window.dataLayer.push(args);}
   gtag('js', new Date());
 
   gtag('config', 'G-0526816Q0K');
