@@ -34,6 +34,7 @@ jobs:
           SFTP_USER: ${{ vars.SFTP_USER }}
           SFTP_REMOTE_DIR: ${{ vars.SFTP_REMOTE_DIR }}
           SFTP_PRIVATE_KEY: ${{ secrets.SFTP_PRIVATE_KEY }}
+          SFTP_KEY_PASSPHRASE: ${{ secrets.SFTP_KEY_PASSPHRASE }}
           SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
@@ -54,13 +55,24 @@ jobs:
           mkdir -p "$ssh_dir"
           printf '%s\n' "$SFTP_PRIVATE_KEY" > "$ssh_dir/id"
           printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$SFTP_KEY_PASSPHRASE"' > "$ssh_dir/askpass"
+          chmod 700 "$ssh_dir/askpass"
+
+          eval "$(ssh-agent -s)" > /dev/null
+          trap 'ssh-agent -k > /dev/null' EXIT
+          if ! SSH_ASKPASS="$ssh_dir/askpass" SSH_ASKPASS_REQUIRE=force DISPLAY=:0 ssh-add "$ssh_dir/id" < /dev/null; then
+            echo 'Could not load SFTP_PRIVATE_KEY. Check the key and SFTP_KEY_PASSPHRASE secret.' >&2
+            exit 1
+          fi
+          unset SFTP_KEY_PASSPHRASE SFTP_PRIVATE_KEY
+          ssh-add -L > "$ssh_dir/id.pub"
 
           lftp -u "$SFTP_USER", "sftp://$SFTP_HOST:$SFTP_PORT" -e "
             set cmd:fail-exit yes;
             set net:max-retries 2;
             set net:timeout 20;
             set net:reconnect-interval-base 5;
-            set sftp:connect-program 'ssh -v -a -x -i $ssh_dir/id -o ConnectTimeout=20 -o UserKnownHostsFile=$ssh_dir/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes -o IdentitiesOnly=yes';
+            set sftp:connect-program 'ssh -v -a -x -i $ssh_dir/id.pub -o ConnectTimeout=20 -o UserKnownHostsFile=$ssh_dir/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes -o IdentitiesOnly=yes';
             cd $SFTP_REMOTE_DIR;
             mirror --reverse --verbose ./dist/ .;
             bye
