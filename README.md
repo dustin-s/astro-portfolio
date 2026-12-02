@@ -50,7 +50,11 @@ Any static assets, like images, can be placed in the `public/` directory.
 
 ## Editing the wishlist
 
-Edit `src/data/wishlist.md` to update the introduction, sizes, and gift ideas. Add or remove bullet points, use headings to organize categories, and use `[label](URL)` for links. The Other Wishlists buttons are in `src/pages/wishlist.astro`.
+The deployed wishlist is exported from the [public Google document](https://docs.google.com/document/d/1oLLcqqis6ostbai7vRNvGGO1hGSm4tSo/edit). Edit that document to update its introduction, sizes, and gift ideas. Use absolute URLs for links, including links to this site, and check that they work after export. Anyone with the link can read the document; keep edit access restricted to trusted people.
+
+GitHub Actions fetches the document as Markdown before each deployment. It also runs hourly at minute 17 (UTC), although scheduled runs can be delayed or disabled after repository inactivity. You can trigger a deployment manually from the Actions tab. If the export fails validation or the document is unavailable, the deployment fails and the previously deployed site remains in place. Check the workflow logs and the document's sharing and download permissions before retrying.
+
+Local builds use the checked-in `src/data/wishlist.md` without contacting Google; the fetched content only replaces it in the deployment runner's temporary checkout. The Other Wishlists buttons are in `src/pages/wishlist.astro`. To use a different document, set the `WISHLIST_DOCUMENT_ID` repository variable to its Google document ID; otherwise the linked document is used. The public export URL is not a documented Drive API and may change.
 
 ## 🧞 Commands
 
@@ -65,7 +69,7 @@ All commands are run from the root of the project, from a terminal:
 
 ## SFTP deployment
 
-GitHub Actions builds and deploys the site on every push to `main`, including merges and direct pushes. The workflow can also be started manually from the Actions tab with `main` selected. Deployments run one at a time; when multiple runs are waiting, GitHub may replace an older pending run with a newer one.
+GitHub Actions builds and deploys the site on every push to `main`, including merges and direct pushes, and on the hourly schedule. The workflow can also be started manually from the Actions tab with `main` selected. Deployments run one at a time; when multiple runs are waiting, GitHub may replace an older pending run with a newer one.
 
 Configure these repository variables under **Settings > Secrets and variables > Actions > Variables**:
 
