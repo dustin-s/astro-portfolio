@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WishlistContent from '../data/wishlist.md';
+
+const title = 'Wishlist';
+const description = 'Dustin\'s Wishlist.';
+const permalink = `${Astro.site.href}wishlist`;
+
+import '../styles/connect.scss';
+---
+
+<BaseLayout title={title} description={description} permalink={permalink} current="connect">
+    <div class="container">
+        <div class="links-container">
+            <h1>{title}</h1>
+            <div class="wishlist">
+                <WishlistContent />
+            </div>
+            <h2 id="gift-me">Other Wishlists <a class="header-link" href="#other-lists">🔗</a></h2>
+            <div class="button-stack" role="navigation">
+        <!-- Amazon App -->              
+        <a class="button button-amazon" href="https://www.amazon.com/hz/wishlist/ls/P3CF7NYN8AEF?ref_=wl_share" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/amazon.svg" alt="Amazon Wishlist Logo">Amazon:: Primary</a>
+        <a class="button button-amazon" href="https://www.amazon.com/hz/wishlist/ls/1L4T6KKHNWX6B?ref_=wl_share" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/amazon.svg" alt="Amazon Logo">Amazon:: Books</a>
+        <a class="button button-amazon" href="https://www.amazon.com/hz/wishlist/ls/1EEPZ5V7H14JZ?ref_=list_d_wl_lfu_nav_4" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/amazon.svg" alt="Amazon Logo">Amazon:: For The Home</a>
+
+        <!-- Steam -->
+        <a class="button button-steam" href="https://store.steampowered.com/wishlist/id/angrylaser/" target="_blank" rel="noopener" role="button"><img class="icon" aria-hidden="true" src="images/icons/steam.svg" alt="Steam Logo">Steam Wishlist</a>
+            </div>
+        </div>
+    </div>
+
+</BaseLayout> 
+
+<style>
+    .links-container > h1 {
+        font-size: 3rem;
+        margin-bottom: 0.8em;
+    }
+
+    .links-container .wishlist {
+        overflow-wrap: anywhere;
+    }
+
+    .links-container .wishlist :global(p) {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin: 0 0 1.5rem;
+    }
+
+    .wishlist :global(p:first-child) {
+        border-left: 3px solid var(--primary-color);
+        padding-left: 1rem;
+    }
+
+    .wishlist :global(p:first-child strong) {
+        font-weight: 400;
+    }
+
+    .links-container .wishlist :global(h2) {
+        font-size: 1.65rem;
+        margin: 2.5rem 0 1rem;
+    }
+
+    .wishlist :global(h3) {
+        border-top: 1px solid var(--text-secondary);
+        font-size: 1.3rem;
+        margin: 2rem 0 0.75rem;
+        padding-top: 1.25rem;
+    }
+
+    .wishlist :global(h4) {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        margin: 1.5rem 0 0.5rem;
+    }
+
+    .wishlist :global(ul) {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin: 0 0 1.5rem;
+        padding: 0 0 0 1.25rem;
+    }
+
+    .links-container .wishlist :global(li) {
+        margin: 0.5rem 0;
+        padding-left: 0.25rem;
+    }
+
+    .wishlist :global(li::marker) {
+        color: var(--primary-color);
+    }
+
+    .wishlist :global(h2 + ul) {
+        display: grid;
+        gap: 0.75rem 1.5rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        list-style: none;
+        padding: 0;
+    }
+
+    .links-container .wishlist :global(h2 + ul li) {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .wishlist :global(h2 + ul strong) {
+        display: block;
+        font-family: var(--font-family-sans);
+    }
+
+    .links-container .wishlist :global(a) {
+        color: inherit;
+        text-decoration-color: var(--primary-color);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.18em;
+    }
+
+    .links-container .wishlist :global(a:hover) {
+        color: var(--primary-color);
+    }
+
+    .wishlist :global(a:focus-visible) {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 400px) {
+        .links-container > h1 {
+            font-size: 2.5rem;
+        }
+
+        .wishlist :global(h2 + ul) {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
