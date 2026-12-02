@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -24,6 +26,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Fetch wishlist from Google Docs
+        run: node scripts/fetch-wishlist.mjs
+        env:
+          WISHLIST_DOCUMENT_ID: ${{ vars.WISHLIST_DOCUMENT_ID }}
       - run: npm run build
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
