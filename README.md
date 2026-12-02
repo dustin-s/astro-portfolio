@@ -78,10 +78,11 @@ Configure these repository secrets under **Settings > Secrets and variables > Ac
 
 | Secret | Value |
 | --- | --- |
-| `SFTP_PRIVATE_KEY` | Complete unencrypted private key for a dedicated deployment account |
+| `SFTP_PRIVATE_KEY` | Complete private key for a dedicated deployment account |
+| `SFTP_KEY_PASSPHRASE` | Passphrase for the private key, if it has one |
 | `SFTP_KNOWN_HOSTS` | Complete, independently verified SSH `known_hosts` entry for the SFTP server |
 
-Generate a dedicated SSH key pair and authorize its public key for the SFTP account. Keep the private key out of the repository. Obtain the server's host key and verify its fingerprint through a trusted channel, such as the hosting provider's control panel or an administrator. A key obtained with `ssh-keyscan` is not trustworthy until its fingerprint has been independently verified. For a non-default port, the `known_hosts` entry must use `[hostname]:port`.
+Generate a dedicated SSH key pair and authorize its public key for the SFTP account. Keep the private key out of the repository. For a passphrase-protected key, set `SFTP_KEY_PASSPHRASE` to its passphrase; leave it unset for an unencrypted key. Obtain the server's host key and verify its fingerprint through a trusted channel, such as the hosting provider's control panel or an administrator. A key obtained with `ssh-keyscan` is not trustworthy until its fingerprint has been independently verified. For a non-default port, the `known_hosts` entry must use `[hostname]:port`.
 
 The GitHub-hosted runner must be able to reach the server, and the account needs permission to upload and overwrite files in the destination. Test the workflow manually against a temporary web directory before pointing it at production. The workflow uploads the contents of `dist/` without deleting remote files, so removed pages and assets remain until removed separately. Uploads are not atomic, and the existing web server, DNS, and HTTPS configuration are managed separately.
 
