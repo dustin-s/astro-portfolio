@@ -1,0 +1,63 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sftp-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+      - name: Deploy over SFTP
+        env:
+          SFTP_HOST: ${{ vars.SFTP_HOST }}
+          SFTP_PORT: ${{ vars.SFTP_PORT || '22' }}
+          SFTP_USER: ${{ vars.SFTP_USER }}
+          SFTP_REMOTE_DIR: ${{ vars.SFTP_REMOTE_DIR }}
+          SFTP_PRIVATE_KEY: ${{ secrets.SFTP_PRIVATE_KEY }}
+          SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$SFTP_HOST" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] ||
+             [[ ! "$SFTP_USER" =~ ^[A-Za-z0-9._-]+$ ]] ||
+             [[ ! "$SFTP_PORT" =~ ^[0-9]{1,5}$ ]] ||
+             (( 10#$SFTP_PORT < 1 || 10#$SFTP_PORT > 65535 )) ||
+             [[ ! "$SFTP_REMOTE_DIR" =~ ^(/[A-Za-z0-9._/-]*|[A-Za-z0-9._][A-Za-z0-9._/-]*)$ ]] ||
+             [[ "/$SFTP_REMOTE_DIR/" == *"/../"* ]] ||
+             [[ -z "$SFTP_PRIVATE_KEY" || -z "$SFTP_KNOWN_HOSTS" ]]; then
+            echo 'Missing or invalid SFTP deployment configuration.' >&2
+            exit 1
+          fi
+
+          umask 077
+          ssh_dir="$RUNNER_TEMP/sftp"
+          mkdir -p "$ssh_dir"
+          printf '%s\n' "$SFTP_PRIVATE_KEY" > "$ssh_dir/id"
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+
+          lftp -u "$SFTP_USER", "sftp://$SFTP_HOST:$SFTP_PORT" -e "
+            set cmd:fail-exit yes;
+            set sftp:connect-program 'ssh -a -x -i $ssh_dir/id -o UserKnownHostsFile=$ssh_dir/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes -o IdentitiesOnly=yes';
+            cd $SFTP_REMOTE_DIR;
+            mirror --reverse --verbose ./dist/ .;
+            bye
+          "
