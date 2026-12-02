@@ -59,6 +59,32 @@ All commands are run from the root of the project, from a terminal:
 | `npm run build`   | Build your production site to `./dist/`      |
 | `npm run preview` | Preview your build locally, before deploying |
 
+## SFTP deployment
+
+GitHub Actions builds and deploys the site on every push to `main`, including merges and direct pushes. The workflow can also be started manually from the Actions tab with `main` selected. Deployments run one at a time; when multiple runs are waiting, GitHub may replace an older pending run with a newer one.
+
+Configure these repository variables under **Settings > Secrets and variables > Actions > Variables**:
+
+| Variable | Value |
+| --- | --- |
+| `SFTP_HOST` | SFTP server hostname or IPv4 address, without a protocol or port |
+| `SFTP_PORT` | SFTP port; defaults to `22` if unset |
+| `SFTP_USER` | SFTP account username |
+| `SFTP_REMOTE_DIR` | Existing writable directory served by the web server |
+
+The remote directory may be absolute or relative to the SFTP account's starting directory. It must use only letters, numbers, `.`, `_`, `-`, and `/`, with no `..` path components or spaces. Usernames may contain letters, numbers, `.`, `_`, and `-`.
+
+Configure these repository secrets under **Settings > Secrets and variables > Actions > Secrets**:
+
+| Secret | Value |
+| --- | --- |
+| `SFTP_PRIVATE_KEY` | Complete unencrypted private key for a dedicated deployment account |
+| `SFTP_KNOWN_HOSTS` | Complete, independently verified SSH `known_hosts` entry for the SFTP server |
+
+Generate a dedicated SSH key pair and authorize its public key for the SFTP account. Keep the private key out of the repository. Obtain the server's host key and verify its fingerprint through a trusted channel, such as the hosting provider's control panel or an administrator. A key obtained with `ssh-keyscan` is not trustworthy until its fingerprint has been independently verified. For a non-default port, the `known_hosts` entry must use `[hostname]:port`.
+
+The GitHub-hosted runner must be able to reach the server, and the account needs permission to upload and overwrite files in the destination. Test the workflow manually against a temporary web directory before pointing it at production. The workflow uploads the contents of `dist/` without deleting remote files, so removed pages and assets remain until removed separately. Uploads are not atomic, and the existing web server, DNS, and HTTPS configuration are managed separately.
+
 ## 👀 Want to learn more?
 
 Feel free to check [Astro's documentation](https://github.com/withastro/astro) or jump into Astro's [Discord server](https://astro.build/chat).
