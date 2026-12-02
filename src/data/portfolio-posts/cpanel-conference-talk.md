@@ -1,6 +1,6 @@
 ---
 title: cPanel Conference
-slug: cpanel-conference
+slug: cpanel-conference-talk
 publishDate: 01 Jan 2018
 description: That time people invited me to talk about tech.
 image: 'conference_talk.png'
